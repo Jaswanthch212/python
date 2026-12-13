@@ -1,0 +1,21 @@
+class Solution:
+    def replaceDigits(self, s: str) -> str:
+        n = len(s)
+
+        if n == 1:
+            return s
+
+        def shift(ch,x):
+            pos = ord(ch) + (x % 26) 
+            return chr(pos)   
+
+        chars_list = list(s)
+        for i in range(n):
+            if i % 2 != 0:
+                ch = s[i - 1]
+                x = int(s[i]) 
+                res = shift(ch,x)
+
+                chars_list[i] = res
+
+        return "".join(chars_list)           
